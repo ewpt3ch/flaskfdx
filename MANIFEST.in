@@ -1,0 +1,4 @@
+include flaskfdx/schema.sql
+graft flaskfdx/static
+graft flaskfdx/templates
+global-exclude *.pyc
