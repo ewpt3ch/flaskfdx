@@ -8,5 +8,5 @@ instance/
 htmlcov/
 dist/
 build/
-.egg-info/
+*.egg-info/
 *.tar.gz
