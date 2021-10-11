@@ -1,10 +1,10 @@
-.appcache/
 venv/
 *.pyc
 __pycache__/
 instance/
+.cache/
 .pytest_cache/
-.converage
+.coverage
 htmlcov/
 dist/
 build/
