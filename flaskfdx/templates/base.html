@@ -6,7 +6,28 @@
     {% endblock %}
     <link rel="shortcut icon" href="{{ url_for('static',filename='favicon.ico') }}">
 </head>
+
 <body>
-    <div id="content">{% block content %}{% endblock %}</div>
+    <nav>
+        <h1>FDX</h1>
+        <ul>
+            {% if g.user %}
+            <li><span>{{ g.user['userid'] }}</span>
+            <li><a href="{{ url_for('auth.logout') }}">Log Out</a>
+            {% else %}
+            <li><a href="{{ url_for('auth.register') }}">Register</a>
+            <li><a href="{{ url_for('auth.login') }}">Log In</a>
+            {% endif %}
+        </ul>
+    </nav>
+    <section class="content">
+        <header>
+            {% block header %}{% endblock %}
+        </header>
+        {% for message in get_flashed_messages() %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+        <div id="content">{% block content %}{% endblock %}</div>
+    </section>
 </body>
 </html>
