@@ -7,18 +7,22 @@
     <thead>
         <tr>
             <th>Date</th>
-            <th>Contract Stops</th>
-            <th>Terminal Packages</th>
-            <th>% of Terminal Volume</th>
+            <th>Stops</th>
+            <th>Packages</th>
+            <th>Packages<br>per Stop</th>
+            <th>Terminal<br>Package<br>Volume</th>
+            <th>Percent of<br>Terminal Volume</th>
         </tr>
     </thead>
     <tbody>
-        {% for row in lastseven %}
+        {% for date in lastseven %}
         <tr>
-            <td>{{ row['date'] }}</td>
-            <td>{{ row['constp'] }}</td>
-            <td>{{ row['termpkg'] }}</td>
-            <td>{{ row['percent'] }}</td>
+            <td>{{ date }}</td>
+            <td>{{ lastseven[date]['stops'] }}</td>
+            <td>{{ lastseven[date]['pkgs'] }}</td>
+            <td>{{ lastseven[date]['pkgsperstop'] }}</td>
+            <td>{{ lastseven[date]['termpkgs'] }}</td>
+            <td>{{ lastseven[date]['percenttermvol'] }}%</td>
         </tr>
         {% endfor %}
     </tbody>
