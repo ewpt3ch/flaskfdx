@@ -19,7 +19,7 @@ def register():
         error = None
 
         if not userid:
-            error = 'Username if required.'
+            error = 'Userid is required.'
         elif not email:
             error = 'Email is required.'
         elif not password:
@@ -53,9 +53,9 @@ def login():
         ).fetchone()
 
         if user is None:
-            error = 'Incorrect username.'
+            error = 'Userid or Password incorrect.'
         elif not check_password_hash(user['password'], password):
-            error = 'Incorrect password.'
+            error = 'Userid or Password incorrect.'
 
         if error is None:
             session.clear()
