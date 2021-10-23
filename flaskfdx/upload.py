@@ -5,6 +5,7 @@ from flaskfdx.tools import fdxsql
 
 def validate_xls_file(file):
     if inspect_format(None, file.read()) == 'xls':
+        file.stream.seek(0)
         return True
     else:
         return False
