@@ -5,10 +5,10 @@ from flask import(
     Blueprint, current_app, flash, g, redirect, render_template, request, session, url_for
 )
 from werkzeug.exceptions import abort
-from werkzeug.utils import secure_filename
 
 from flaskfdx.auth import login_required
 from flaskfdx.db import get_db
+from flaskfdx.upload import process_file
 
 bp = Blueprint('dashboard', __name__)
 
@@ -67,7 +67,12 @@ def upload():
             flash('No selected file')
             return redirect(request.url)
         if file and allowed_file(file.filename):
-            filename = secure_filename(file.filename)
-            file.save(os.path.join(current_app.config['UPLOAD_FOLDER'], filename))
+            # todo validity check before processing
+            filename, error = process_file(filetype, file)
+            if error:
+                print(error)
+            else:
+                file.save(os.path.join(current_app.config['UPLOAD_FOLDER'], filename))
+
         return redirect(url_for('index'))
     return render_template('dashboard/upload.html')

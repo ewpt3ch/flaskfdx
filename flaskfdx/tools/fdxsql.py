@@ -112,16 +112,11 @@ def processDsw(file, database):
 
     reportDate = getDate(srcSheet)
 
-    #open the database
-    conn = openDatabase(database)
-    if conn == None:
-        sys.exit('database could not be opened, does it exist')
-
     # check if records already exist and then add records if not
-    if checkDate(conn, reportDate):
+    if checkDate(database, reportDate):
         print("we have already processed " + reportDate)
     else:
-        extractDsw(srcSheet, conn, reportDate)
+        extractDsw(srcSheet, database, reportDate)
 
 
 def main():
@@ -132,8 +127,13 @@ def main():
     parser.add_argument("database")
     args = parser.parse_args()
 
+    #open the database
+    conn = openDatabase(args.database)
+    if conn == None:
+        sys.exit('database could not be opened, does it exist')
+
     if args.type == 'dsw':
-        processDsw(args.inFile, args.database)
+        processDsw(args.inFile, conn)
     else:
         print('type not found or not entered')
 
