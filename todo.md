@@ -1,5 +1,7 @@
-- process uploaded files, dsw first priority then charge
-- validate uploaded files before processing and write tests
+- create archive folder on install
+- setup uwsgi and deploy on server, send link to lance
+- write tests
+- process uploaded files, charge statements
 
 
 - register/add user tests failing because not logged in
