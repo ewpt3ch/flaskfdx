@@ -1,7 +1,9 @@
 - create archive folder on install
-- setup uwsgi and deploy on server, send link to lance
+- redo deployment setup, use git pull etc with same layout as dev
 - write tests
-- process uploaded files, charge statements
+- process uploaded charge statements
+- change password
+- remove user
 
 
 - register/add user tests failing because not logged in
